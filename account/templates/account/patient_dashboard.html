@@ -1,0 +1,29 @@
+<h2>Welcome {{ request.user.first_name }} (Patient)</h2>
+<form method="post" action="{% url 'logout' %}" style="display:inline;">
+  {% csrf_token %}
+  <button type="submit">Logout</button>
+</form>
+
+<hr>
+
+{% if request.user.profile_picture %}
+  <img src="{{ request.user.profile_picture.url }}" alt="Profile photo" style="max-width:160px;border:1px solid #ddd;border-radius:6px;">
+{% else %}
+  <p><em>No profile picture uploaded</em></p>
+{% endif %}
+
+<table border="1" cellpadding="6" cellspacing="0" style="margin-top:12px;">
+  <tr><th align="left">First name</th><td>{{ request.user.first_name|default:"-" }}</td></tr>
+  <tr><th align="left">Last name</th><td>{{ request.user.last_name|default:"-" }}</td></tr>
+  <tr><th align="left">Email</th><td>{{ request.user.email }}</td></tr>
+  <tr><th align="left">User type</th><td>{{ request.user.get_user_type_display }}</td></tr>
+  <tr><th align="left">Address</th>
+      <td>
+        {{ request.user.address_line1|default:"-" }},
+        {{ request.user.city|default:"-" }},
+        {{ request.user.state|default:"-" }}
+        {% if request.user.pincode %}- {{ request.user.pincode }}{% endif %}
+      </td>
+  </tr>
+  <tr><th align="left">Last login</th><td>{{ request.user.last_login|date:"Y-m-d H:i" }}</td></tr>
+</table>
